@@ -739,17 +739,13 @@ function Storyline_API.initEventsStructure()
 				end
 			end
 
-            -- Thanks to Blizzard for firing GOSSIP_SHOW and then GOSSIP_CLOSED when ForceGossip is false...
-            if not C_GossipInfo.ForceGossip() then
-                storylineFrameShouldOpen = true;
-                C_Timer.After(0.5, function()
-                    if storylineFrameShouldOpen then
-                        startDialog("npc", info.text(), event, info);
-                    end
-                end)
-            else
-                startDialog("npc", info.text(), event, info);
-            end
+            -- Thanks to Blizzard for firing GOSSIP_SHOW and then GOSSIP_CLOSED...
+			storylineFrameShouldOpen = true;
+			C_Timer.After(0.5, function()
+				if storylineFrameShouldOpen then
+					startDialog("npc", info.text(), event, info);
+				end
+			end)
 		end);
 	end
 
